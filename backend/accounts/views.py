@@ -1,0 +1,41 @@
+from rest_framework import generics
+
+from .models import User
+
+from .serializers import (
+    RegisterSerializer
+)
+
+
+class RegisterAPIView(
+    generics.CreateAPIView
+):
+
+    queryset = User.objects.all()
+
+    serializer_class = (
+        RegisterSerializer
+    )
+
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
+
+
+class CurrentUserAPIView(
+    APIView
+):
+
+    permission_classes = [
+        IsAuthenticated
+    ]
+
+    def get(self, request):
+
+        return Response({
+            "id": request.user.id,
+            "username": request.user.username,
+            "role": request.user.role,
+            "email": request.user.email
+        })
